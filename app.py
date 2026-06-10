@@ -37,7 +37,7 @@ async def handle_message(update, context):
         "role":"assistant",
         "content":result
     })
-
+    histories[chat_id] = histories[chat_id][-10:]
     await update.message.reply_text(result) 
 
 app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
